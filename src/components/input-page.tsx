@@ -75,23 +75,26 @@ export function InputPage() {
   const lunarDays = Array.from({ length: 30 }, (_, i) => i + 1)
 
   return (
-    <main className="min-h-screen bg-background text-foreground max-w-md mx-auto">
+    <main className="min-h-screen bg-background text-foreground max-w-md mx-auto relative overflow-hidden">
+      {/* Mystical background */}
+      <div className="absolute inset-0 mystical-gradient opacity-30 pointer-events-none" />
+      
       {/* Header */}
-      <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
+      <header className="sticky top-0 z-50 glass-effect border-b border-border/50">
         <div className="flex items-center justify-between px-5 py-4">
           <button 
             onClick={() => router.back()} 
-            className="p-1.5 -ml-1.5 rounded-md hover:bg-muted/50 transition-colors"
+            className="p-1.5 -ml-1.5 rounded-lg hover:bg-muted/50 transition-smooth"
             aria-label="返回"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2">
             {[1, 2, 3].map((step) => (
               <div 
                 key={step} 
-                className={`h-1 rounded-full transition-all duration-300 ${
-                  step === 1 ? 'w-6 bg-primary' : 'w-1 bg-border'
+                className={`h-1.5 rounded-full transition-smooth ${
+                  step === 1 ? 'w-8 bg-gradient-to-r from-primary to-accent shadow-sm' : 'w-1.5 bg-border'
                 }`} 
               />
             ))}
@@ -99,11 +102,12 @@ export function InputPage() {
         </div>
       </header>
 
-      <div className="px-5 py-8 space-y-8">
+      <div className="px-5 py-8 space-y-8 relative z-10">
         {/* 标题区 */}
-        <div className="text-center space-y-3">
-          <h1 className="text-2xl font-medium tracking-wide">填写出生信息</h1>
-          <p className="text-sm text-muted-foreground leading-relaxed">
+        <div className="text-center space-y-4 animate-fade-in-up">
+          <h1 className="text-2xl font-serif font-semibold tracking-wide text-balance">填写出生信息</h1>
+          <div className="w-12 h-0.5 bg-gradient-to-r from-transparent via-accent/60 to-transparent mx-auto" />
+          <p className="text-sm text-muted-foreground leading-relaxed text-pretty">
             准确的时间与地点将提升命理解读的精度
           </p>
         </div>
@@ -113,26 +117,26 @@ export function InputPage() {
           {/* 性别 */}
           <div className="space-y-3">
             <label className="block">
-              <span className="text-sm text-muted-foreground">性别</span>
-              <span className="text-xs text-muted-foreground ml-1.5">*</span>
+              <span className="text-sm font-medium text-foreground">性别</span>
+              <span className="text-xs text-accent ml-1">*</span>
             </label>
             <div className="grid grid-cols-2 gap-3">
               <button
                 onClick={() => setGender('male')}
-                className={`h-11 rounded-lg font-medium transition-all ${
+                className={`h-12 rounded-xl font-medium transition-smooth ${
                   gender === 'male' 
-                    ? 'bg-primary text-primary-foreground' 
-                    : 'bg-background border border-border text-foreground hover:border-primary'
+                    ? 'bg-primary text-primary-foreground shadow-mystical' 
+                    : 'bg-card border border-border text-foreground hover:border-accent/50 hover:shadow-sm'
                 }`}
               >
                 男
               </button>
               <button
                 onClick={() => setGender('female')}
-                className={`h-11 rounded-lg font-medium transition-all ${
+                className={`h-12 rounded-xl font-medium transition-smooth ${
                   gender === 'female' 
-                    ? 'bg-primary text-primary-foreground' 
-                    : 'bg-background border border-border text-foreground hover:border-primary'
+                    ? 'bg-primary text-primary-foreground shadow-mystical' 
+                    : 'bg-card border border-border text-foreground hover:border-accent/50 hover:shadow-sm'
                 }`}
               >
                 女
@@ -140,21 +144,21 @@ export function InputPage() {
             </div>
           </div>
 
-          <div className="h-px bg-border" />
+          <div className="h-px bg-gradient-to-r from-transparent via-border to-transparent" />
 
           {/* 日期时间配置 */}
-          <div className="space-y-4">
+          <div className="space-y-5">
             <div className="space-y-3">
               <label className="block">
-                <span className="text-sm text-muted-foreground">历制</span>
-                <span className="text-xs text-muted-foreground ml-1.5">*</span>
+                <span className="text-sm font-medium text-foreground">历制</span>
+                <span className="text-xs text-accent ml-1">*</span>
               </label>
-              <div className="inline-flex p-1 bg-muted/30 rounded-lg">
+              <div className="inline-flex p-1 bg-muted/40 rounded-xl border border-border/50">
                 <button
                   onClick={() => setBirthCalendar('solar')}
-                  className={`px-4 h-9 rounded-md text-sm font-medium transition-all ${
+                  className={`px-5 h-10 rounded-lg text-sm font-medium transition-smooth ${
                     birthCalendar === 'solar' 
-                      ? 'bg-background text-foreground shadow-sm' 
+                      ? 'bg-card text-foreground shadow-sm border border-border/50' 
                       : 'text-muted-foreground hover:text-foreground'
                   }`}
                 >
@@ -162,9 +166,9 @@ export function InputPage() {
                 </button>
                 <button
                   onClick={() => setBirthCalendar('lunar')}
-                  className={`px-4 h-9 rounded-md text-sm font-medium transition-all ${
+                  className={`px-5 h-10 rounded-lg text-sm font-medium transition-smooth ${
                     birthCalendar === 'lunar' 
-                      ? 'bg-background text-foreground shadow-sm' 
+                      ? 'bg-card text-foreground shadow-sm border border-border/50' 
                       : 'text-muted-foreground hover:text-foreground'
                   }`}
                 >
@@ -175,15 +179,15 @@ export function InputPage() {
 
             <div className="space-y-3">
               <label className="block">
-                <span className="text-sm text-muted-foreground">时间方式</span>
-                <span className="text-xs text-muted-foreground ml-1.5">*</span>
+                <span className="text-sm font-medium text-foreground">时间方式</span>
+                <span className="text-xs text-accent ml-1">*</span>
               </label>
-              <div className="inline-flex p-1 bg-muted/30 rounded-lg">
+              <div className="inline-flex p-1 bg-muted/40 rounded-xl border border-border/50">
                 <button
                   onClick={() => setBirthTimeMode('datetime')}
-                  className={`px-4 h-9 rounded-md text-sm font-medium transition-all ${
+                  className={`px-5 h-10 rounded-lg text-sm font-medium transition-smooth ${
                     birthTimeMode === 'datetime' 
-                      ? 'bg-background text-foreground shadow-sm' 
+                      ? 'bg-card text-foreground shadow-sm border border-border/50' 
                       : 'text-muted-foreground hover:text-foreground'
                   }`}
                 >
@@ -191,9 +195,9 @@ export function InputPage() {
                 </button>
                 <button
                   onClick={() => setBirthTimeMode('shichen')}
-                  className={`px-4 h-9 rounded-md text-sm font-medium transition-all ${
+                  className={`px-5 h-10 rounded-lg text-sm font-medium transition-smooth ${
                     birthTimeMode === 'shichen' 
-                      ? 'bg-background text-foreground shadow-sm' 
+                      ? 'bg-card text-foreground shadow-sm border border-border/50' 
                       : 'text-muted-foreground hover:text-foreground'
                   }`}
                 >
@@ -201,22 +205,22 @@ export function InputPage() {
                 </button>
               </div>
               {useShichen && (
-                <p className="text-xs text-muted-foreground pl-0.5">
+                <p className="text-xs text-muted-foreground/80 pl-0.5">
                   时辰模式下无需填写地区，默认以时辰中点为准
                 </p>
               )}
             </div>
           </div>
 
-          <div className="h-px bg-border" />
+          <div className="h-px bg-gradient-to-r from-transparent via-border to-transparent" />
 
           {/* 出生日期时间 */}
           <div className="space-y-3">
             <label className="block">
-              <span className="text-sm text-muted-foreground">
+              <span className="text-sm font-medium text-foreground">
                 出生{useLunar ? '农历' : '公历'}日期{useShichen ? '与时辰' : '时间'}
               </span>
-              <span className="text-xs text-muted-foreground ml-1.5">*</span>
+              <span className="text-xs text-accent ml-1">*</span>
             </label>
 
             {useLunar ? (
@@ -228,7 +232,7 @@ export function InputPage() {
                     <select
                       value={lunarYear}
                       onChange={(e) => setLunarYear(Number(e.target.value))}
-                      className="w-full h-10 px-3 border border-border rounded-lg bg-background text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary transition-shadow"
+                      className="w-full h-11 px-3 border border-border rounded-xl bg-card text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent transition-smooth shadow-sm"
                     >
                       {lunarYears.map((y) => (
                         <option key={y} value={y}>{y}</option>
@@ -240,7 +244,7 @@ export function InputPage() {
                     <select
                       value={lunarMonth}
                       onChange={(e) => setLunarMonth(Number(e.target.value))}
-                      className="w-full h-10 px-3 border border-border rounded-lg bg-background text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary transition-shadow"
+                      className="w-full h-11 px-3 border border-border rounded-xl bg-card text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent transition-smooth shadow-sm"
                     >
                       {lunarMonths.map((m) => (
                         <option key={m} value={m}>{m}月</option>
@@ -252,7 +256,7 @@ export function InputPage() {
                     <select
                       value={lunarDay}
                       onChange={(e) => setLunarDay(Number(e.target.value))}
-                      className="w-full h-10 px-3 border border-border rounded-lg bg-background text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary transition-shadow"
+                      className="w-full h-11 px-3 border border-border rounded-xl bg-card text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent transition-smooth shadow-sm"
                     >
                       {lunarDays.map((d) => (
                         <option key={d} value={d}>{d}日</option>
@@ -275,7 +279,7 @@ export function InputPage() {
                     <select
                       value={birthTimeBranch}
                       onChange={(e) => setBirthTimeBranch(Number(e.target.value))}
-                      className="w-full h-11 px-4 border border-border rounded-lg bg-background text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary transition-shadow"
+                      className="w-full h-12 px-4 border border-border rounded-xl bg-card text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent transition-smooth shadow-sm"
                     >
                       {SHICHEN_OPTIONS.map((opt) => (
                         <option key={opt.value} value={opt.value}>
@@ -310,7 +314,7 @@ export function InputPage() {
                             const prev = birthDate ? new Date(birthDate) : new Date()
                             setBirthDate(`${y}-${String(prev.getMonth() + 1).padStart(2, '0')}-${String(prev.getDate()).padStart(2, '0')}`)
                           }}
-                          className="w-full h-10 px-3 border border-border rounded-lg bg-background text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary transition-shadow"
+                          className="w-full h-11 px-3 border border-border rounded-xl bg-card text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent transition-smooth shadow-sm"
                         >
                           {Array.from({ length: 100 }, (_, i) => new Date().getFullYear() - i).map((y) => (
                             <option key={y} value={y}>{y}</option>
@@ -326,7 +330,7 @@ export function InputPage() {
                             const prev = birthDate ? new Date(birthDate) : new Date()
                             setBirthDate(`${prev.getFullYear()}-${String(m).padStart(2, '0')}-${String(prev.getDate()).padStart(2, '0')}`)
                           }}
-                          className="w-full h-10 px-3 border border-border rounded-lg bg-background text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary transition-shadow"
+                          className="w-full h-11 px-3 border border-border rounded-xl bg-card text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent transition-smooth shadow-sm"
                         >
                           {lunarMonths.map((mo) => (
                             <option key={mo} value={mo}>{mo}月</option>
@@ -342,7 +346,7 @@ export function InputPage() {
                             const prev = birthDate ? new Date(birthDate) : new Date()
                             setBirthDate(`${prev.getFullYear()}-${String(prev.getMonth() + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`)
                           }}
-                          className="w-full h-10 px-3 border border-border rounded-lg bg-background text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary transition-shadow"
+                          className="w-full h-11 px-3 border border-border rounded-xl bg-card text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent transition-smooth shadow-sm"
                         >
                           {lunarDays.map((da) => (
                             <option key={da} value={da}>{da}日</option>
@@ -355,7 +359,7 @@ export function InputPage() {
                       <select
                         value={birthTimeBranch}
                         onChange={(e) => setBirthTimeBranch(Number(e.target.value))}
-                        className="w-full h-11 px-4 border border-border rounded-lg bg-background text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary transition-shadow"
+                        className="w-full h-12 px-4 border border-border rounded-xl bg-card text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent transition-smooth shadow-sm"
                       >
                         {SHICHEN_OPTIONS.map((opt) => (
                           <option key={opt.value} value={opt.value}>
@@ -380,18 +384,18 @@ export function InputPage() {
           {/* 出生地区：仅「具体时间」时显示 */}
           {showRegion && (
             <>
-              <div className="h-px bg-border" />
+              <div className="h-px bg-gradient-to-r from-transparent via-border to-transparent" />
               <div className="space-y-3">
                 <label className="block">
-                  <span className="text-sm text-muted-foreground">出生地区</span>
-                  <span className="text-xs text-muted-foreground ml-1.5">*</span>
+                  <span className="text-sm font-medium text-foreground">出生地区</span>
+                  <span className="text-xs text-accent ml-1">*</span>
                 </label>
                 <RegionSelect
                   value={birthLocation}
                   onChange={setBirthLocation}
                   placeholder="选择省/市或地区"
                 />
-                <p className="text-xs text-muted-foreground">
+                <p className="text-xs text-muted-foreground/80">
                   用于真太阳时校准，提高排盘精度
                 </p>
               </div>
@@ -400,15 +404,15 @@ export function InputPage() {
         </div>
 
         {/* 底部操作区 */}
-        <div className="pt-2 space-y-4">
+        <div className="pt-4 space-y-4">
           <Button 
             onClick={handleNext} 
             disabled={!isComplete} 
-            className="w-full h-12 rounded-lg text-base font-medium transition-all"
+            className="w-full h-14 rounded-xl text-base font-medium transition-smooth shadow-mystical hover:shadow-mystical-lg disabled:opacity-50 disabled:shadow-none"
           >
             下一步
           </Button>
-          <p className="text-xs text-center text-muted-foreground">
+          <p className="text-xs text-center text-muted-foreground/70 animate-pulse-subtle">
             你的信息将被安全加密存储
           </p>
         </div>

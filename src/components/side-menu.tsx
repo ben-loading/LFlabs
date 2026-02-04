@@ -80,7 +80,7 @@ export function SideMenu({ isOpen, onClose, archiveName, userEmail }: SideMenuPr
     <>
       {/* Overlay - Fixed positioning to cover everything including header */}
       <div
-        className={`fixed inset-0 bg-black/30 z-40 transition-opacity duration-300 ${
+        className={`fixed inset-0 bg-black/40 backdrop-blur-sm z-40 transition-all duration-300 ${
           isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
         }`}
         onClick={onClose}
@@ -88,41 +88,42 @@ export function SideMenu({ isOpen, onClose, archiveName, userEmail }: SideMenuPr
 
       {/* Menu Panel - Slide animation */}
       <div
-        className={`fixed left-0 top-0 h-full w-72 bg-background border-r border-border z-50 flex flex-col transition-transform duration-300 ease-out ${
+        className={`fixed left-0 top-0 h-full w-80 glass-effect border-r border-border/50 z-50 flex flex-col transition-all duration-300 ease-out shadow-mystical-lg ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-border bg-background">
-          <span className="text-sm font-medium">档案</span>
+        <div className="flex items-center justify-between px-6 py-5 border-b border-border/50">
+          <span className="text-base font-semibold text-foreground">档案管理</span>
           <button
             onClick={onClose}
-            className="text-foreground hover:opacity-70 transition-opacity"
+            className="text-foreground hover:text-accent transition-smooth p-1 rounded-lg hover:bg-muted/30"
+            aria-label="关闭"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
         </div>
 
         {/* Create New Archive Button */}
-        <div className="px-5 py-3">
+        <div className="px-6 py-4">
           <button
             onClick={handleCreateNewArchive}
-            className="w-full flex items-center justify-center gap-2 px-3 py-2 text-xs text-muted-foreground hover:text-foreground hover:bg-muted/40 rounded-lg transition-colors"
+            className="w-full flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium text-foreground bg-card hover:bg-primary hover:text-primary-foreground border border-border rounded-xl transition-smooth shadow-sm hover:shadow-mystical"
           >
-            <span>⊕</span>
+            <span className="text-base">⊕</span>
             <span>创建新档案</span>
           </button>
         </div>
 
         {/* Archives List - Scrollable */}
-        <div className="flex-1 overflow-y-auto px-5 space-y-3">
+        <div className="flex-1 overflow-y-auto px-6 space-y-3">
           {archiveListLoading ? (
-            <div className="px-3 py-4 text-center">
-              <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-2" />
-              <p className="text-xs text-muted-foreground">加载档案列表中…</p>
+            <div className="px-3 py-6 text-center">
+              <div className="w-7 h-7 border-2 border-accent border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+              <p className="text-sm text-muted-foreground">加载档案列表中…</p>
             </div>
           ) : archiveList.length === 0 ? (
-            <div className="px-3 py-2 text-xs text-muted-foreground rounded border border-dashed border-border/60">
+            <div className="px-4 py-3 text-sm text-muted-foreground/70 rounded-xl border border-dashed border-border/60 bg-muted/20">
               暂无档案，创建新档案后将在此展示
             </div>
           ) : (
@@ -134,15 +135,15 @@ export function SideMenu({ isOpen, onClose, archiveName, userEmail }: SideMenuPr
                     key={archive.id}
                     type="button"
                     onClick={() => handleSelectArchive(archive)}
-                    className={`w-full text-left px-4 py-3 rounded-lg border text-sm font-medium transition-colors flex items-center gap-2 ${
+                    className={`w-full text-left px-4 py-3.5 rounded-xl border text-sm font-medium transition-smooth flex items-center gap-3 ${
                       isCurrent
-                        ? 'bg-primary/5 border-2 border-primary text-foreground'
-                        : 'border-border text-muted-foreground hover:text-foreground hover:bg-muted/50'
+                        ? 'bg-accent/10 border-accent text-foreground shadow-sm'
+                        : 'border-border text-muted-foreground hover:text-foreground hover:bg-card hover:border-accent/30 hover:shadow-sm'
                     }`}
                   >
                     <FileText className="w-4 h-4 shrink-0" />
-                    <span className="truncate">{archive.name || archive.id}</span>
-                    {isCurrent && <span className="text-[10px] text-primary shrink-0">当前</span>}
+                    <span className="truncate flex-1">{archive.name || archive.id}</span>
+                    {isCurrent && <span className="text-[10px] text-accent font-semibold shrink-0 px-2 py-0.5 bg-accent/20 rounded">当前</span>}
                   </button>
                 )
               })}
@@ -150,16 +151,16 @@ export function SideMenu({ isOpen, onClose, archiveName, userEmail }: SideMenuPr
           )}
 
           {/* Divider */}
-          <div className="border-t border-border pt-4 mt-4" />
+          <div className="border-t border-border/50 pt-4 mt-4" />
 
           {/* Menu Items */}
-          <div className="space-y-2 text-sm">
+          <div className="space-y-1.5 text-sm">
             <button
               onClick={() => {
                 router.push('/deep-reading')
                 onClose()
               }}
-              className="w-full text-left px-3 py-2 text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded transition-colors"
+              className="w-full text-left px-4 py-2.5 text-muted-foreground hover:text-foreground hover:bg-card rounded-lg transition-smooth"
             >
               深度解读
             </button>
@@ -168,7 +169,7 @@ export function SideMenu({ isOpen, onClose, archiveName, userEmail }: SideMenuPr
                 router.push('/task-center')
                 onClose()
               }}
-              className="w-full text-left px-3 py-2 text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded transition-colors"
+              className="w-full text-left px-4 py-2.5 text-muted-foreground hover:text-foreground hover:bg-card rounded-lg transition-smooth"
             >
               任务中心
             </button>
@@ -177,13 +178,13 @@ export function SideMenu({ isOpen, onClose, archiveName, userEmail }: SideMenuPr
                 window.open('https://discord.gg/your-server', '_blank')
                 onClose()
               }}
-              className="w-full text-left px-3 py-2 text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded transition-colors"
+              className="w-full text-left px-4 py-2.5 text-muted-foreground hover:text-foreground hover:bg-card rounded-lg transition-smooth"
             >
               Discord 社群
             </button>
             <button
               type="button"
-              className="w-full text-left px-3 py-2 text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded transition-colors"
+              className="w-full text-left px-4 py-2.5 text-muted-foreground hover:text-foreground hover:bg-card rounded-lg transition-smooth"
             >
               联系客服
             </button>
@@ -192,27 +193,27 @@ export function SideMenu({ isOpen, onClose, archiveName, userEmail }: SideMenuPr
 
         {/* Footer - User Info & Billing */}
         {userEmail && (
-          <div className="border-t border-border p-5 space-y-4">
+          <div className="border-t border-border/50 p-6 space-y-4 bg-card/30">
             {/* Email */}
-            <span className="text-sm text-foreground truncate block">{userEmail}</span>
+            <span className="text-sm text-foreground/90 truncate block font-medium">{userEmail}</span>
 
             {/* Energy Display */}
-            <div className="flex items-baseline gap-2">
-              <p className="text-2xl font-medium text-foreground">{balance}</p>
-              <p className="text-xs text-muted-foreground">能量</p>
+            <div className="flex items-baseline gap-2.5 pb-1">
+              <p className="text-3xl font-semibold text-accent animate-glow">{balance}</p>
+              <p className="text-sm text-muted-foreground">能量</p>
             </div>
 
             {/* Action Buttons */}
-            <div className="flex gap-2">
+            <div className="flex gap-3">
               <button
                 onClick={() => setShowTopUp(true)}
-                className="flex-1 px-3 py-2 bg-primary text-primary-foreground rounded-lg text-xs font-medium hover:opacity-90 transition-opacity"
+                className="flex-1 px-4 py-2.5 bg-primary text-primary-foreground rounded-xl text-sm font-medium hover:shadow-mystical transition-smooth shadow-sm"
               >
                 充值
               </button>
               <button
                 onClick={() => setShowHistory(true)}
-                className="flex-1 px-3 py-2 border border-border text-foreground rounded-lg text-xs font-medium hover:bg-muted/50 transition-colors"
+                className="flex-1 px-4 py-2.5 border border-border text-foreground rounded-xl text-sm font-medium hover:bg-card hover:border-accent/30 transition-smooth shadow-sm"
               >
                 记录
               </button>
@@ -220,9 +221,9 @@ export function SideMenu({ isOpen, onClose, archiveName, userEmail }: SideMenuPr
 
             <button
               onClick={handleLogout}
-              className="w-full flex items-center justify-center gap-2 px-3 py-2 text-xs text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-lg transition-colors border border-transparent hover:border-border"
+              className="w-full flex items-center justify-center gap-2 px-3 py-2.5 text-sm text-muted-foreground hover:text-foreground hover:bg-card/50 rounded-xl transition-smooth border border-transparent hover:border-border/50"
             >
-              <LogOut className="w-3.5 h-3.5" />
+              <LogOut className="w-4 h-4" />
               退出登录
             </button>
           </div>
